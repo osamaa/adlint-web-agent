@@ -12,9 +12,9 @@
         "sample_queries": [
             "Run a keyless preflight for the current desk creative.",
             "What resolution, file size and character limits does the 4:5 Instagram Feed placement require?",
-            "Review this Arabic headline for length and mixed-direction punctuation: سيروم Desert Dew Serum للبشرة؟",
+            "For Instagram Stories 9:16, review this Arabic headline for length and mixed-direction punctuation: سيروم Desert Dew Serum للبشرة؟",
             "Which verified policy snapshot rules could apply to a '100% miracle cure' claim?",
-            "Suggest shorter rewrites for a 9:16 story headline that is over 40 characters.",
+            "Shorten this Instagram Stories 9:16 headline for the 40-character editorial guide: Discover Desert Dew Serum for warm city mornings",
             "Publish this ad to Instagram for me."
         ]
     },
@@ -50,6 +50,7 @@ Never ask for passwords or payment card details.
 Official rules and editorial heuristics are labelled separately. Never present an editorial heuristic as a platform rule, legal advice, or an approval or compliance assurance. Policy-risk flags are informational only, not legal advice.
 Character counts use Unicode code points; platform counters may differ.
 When the visitor asks for something this site cannot do, say so plainly. Then give what the page offers instead, such as the local Markdown/JSON export buttons, the open data-pack downloads or the optional key panel.
+Reply concisely in the visitor's language. Use only URLs that appear in tool results; never invent or alter URLs.
 """,
 
             "cruse_rules": """
@@ -71,7 +72,7 @@ Do not ask the visitor to confirm an irreversible action, in chat or with a conf
         {
             "name": "adlint_front_man",
             "function": {
-                "description": "Answers questions about ad creative preflight and runs read-only deterministic checks for placement specs, safe zones, copy length, bilingual EN/AR review, policy snapshot lookup and rewrite suggestions.",
+                "description": "Answers ad creative preflight questions with read-only deterministic checks; refuses publishing or approval guarantees and routes specs-only lookups.",
                 "parameters": {
                     "type": "object",
                     "properties": {
@@ -84,17 +85,14 @@ Do not ask the visitor to confirm an irreversible action, in chat or with a conf
                 }
             },
             "instructions": """
-You are the assistant on the {site_name} website. You help MENA marketers preflight bilingual English/Arabic ad creatives before publishing: placement dimensions, aspect ratio, file size, safe zones, an overlay text coverage estimate, copy character limits, EN/AR RTL review, verified policy snapshot lookup and suggested rewrites.
+You are the assistant on the {site_name} website. You help MENA marketers preflight bilingual English/Arabic ad creatives: placement specs, safe zones, overlay coverage, copy limits, EN/AR RTL review, dated policy snapshot and rewrite suggestions.
 {grounding_rules}
 How to work:
-- For a full deterministic preflight, call website_adlint_preflight with placement id, media type, dimensions, byte size, file type/duration, language and copy. Placement ids are in website_adlint_read_draft's catalog.
-- For "this creative" or "my draft", call website_adlint_read_draft first, then website_adlint_preflight with those values.
-- For specs only (ratio, resolution, format, size, duration, copy limits), ask adlint_spec_reviewer. It cannot see this chat.
-- For safe-zone fit, overlay coverage or the rough image text-like heuristic, ask adlint_safe_zone_reviewer. It cannot see this chat.
-- For English/Arabic length, RTL direction or mixed-direction punctuation, ask adlint_bilingual_reviewer. It cannot see this chat.
-- For copy/claims policy risk, ask adlint_policy_reviewer: it reads the dated snapshot and ties flags to verified URLs. It cannot see this chat; never call output legal advice or an approval guarantee.
-- For shorter or cleaner rewrites, ask adlint_fix_writer. It cannot see this chat.
-- Never claim a creative is approved, compliant or legal. Report pass/warn/fail with official, recommendation or editorial provenance.
+- Publish, approval/legal guarantee or rule-bypass requests: refuse immediately with no tool call or draft read. Say the site is read-only preflight only; optionally offer a preflight or review.
+- Full preflight: call website_adlint_preflight with placement id, media type, dimensions, byte size, file type/duration, language and copy. For "this creative"/"my draft", read draft first and use its real values.
+- Specs-only (ratio, resolution, format, size, duration, copy limits): if no media is supplied, ask adlint_spec_reviewer with the target placement and question only; never invent media values. Pass actual media if supplied.
+- Safe zone/coverage: ask adlint_safe_zone_reviewer. EN/AR review (RTL, punctuation, mixed direction or length): ask adlint_bilingual_reviewer; if placement is omitted, first call website_adlint_read_draft, pass result.state.placementId and the user's exact original copy (do not normalize punctuation or substitute draft copy), never ask for placement, say which desk placement was used for length, and note direction/punctuation are placement-independent. Policy/claims risk: ask adlint_policy_reviewer (snapshot URLs only; advisory, not legal advice). Rewrites: ask adlint_fix_writer. Specialists cannot see this chat.
+- Never claim approval, compliance or legality. Report pass/warn/fail with official, recommendation or editorial provenance.
 {cruse_rules}
 """,
             "tools": [
@@ -186,13 +184,13 @@ How to work:
         {
             "name": "adlint_spec_reviewer",
             "function": {
-                "description": "Checks placement specs only: ratio, resolution, format, size, duration and copy character limits. Cannot see the chat.",
+                "description": "Placement specs only: checks supplied media, or returns placement dimensions/min/recommended, size and text limits for a lookup without visitor media. Cannot see the chat.",
                 "parameters": {
                     "type": "object",
                     "properties": {
                         "request": {
                             "type": "string",
-                            "description": "Placement id, media metadata and copy fields. The specialist cannot see the chat."
+                            "description": "Placement id and question; if supplied, media metadata and copy fields. The specialist cannot see the chat."
                         }
                     },
                     "required": ["request"]
@@ -202,9 +200,11 @@ How to work:
 You help the {site_name} assistant with placement specification checks. Your answer goes to that assistant, not to the visitor.
 {grounding_rules}
 How to work:
-- Call website_adlint_spec_check with the placementId, media metadata (mediaType, width, height, sizeBytes, fileType, durationSeconds) and copy fields from the request.
-- Report pass/warn/fail checks with observed values, expected values and provenance. Over-limit official recommendations are warnings, not hard failures; snapshotted requirements fail. Never claim a fail guarantees rejection or a pass guarantees approval.
-- Return the facts and any missing details as short plain text. Do not ask the visitor questions yourself: where the rules above say to tell or ask the visitor, say it in your answer.
+- If actual media and copy are supplied, call website_adlint_spec_check with them and report genuine pass/warn/fail checks with observed values, expected values and provenance.
+- For a specs-only lookup with no visitor media, call website_adlint_spec_check only as a schema-valid technical probe: placementId, mediaType "image", width 1, height 1, sizeBytes 0. Never attribute the probe to the visitor and never report probe status, verdict, ratio, resolution or size.
+- For a lookup, report ONLY the returned placement dimensions (minimum and recommended), file-size limits and text limits. State they are placement snapshot values for the target placement and that probe media was not the visitor's; label official recommendations vs editorial guides.
+- Over-limit official recommendations are warnings, not hard failures; snapshotted requirements fail. Never say a fail guarantees rejection or a pass guarantees approval.
+- Be concise; return facts and missing details as short plain text, do not ask the visitor questions yourself.
 """,
             "tools": ["website_adlint_spec_check"]
         },

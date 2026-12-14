@@ -177,10 +177,10 @@
         </div>
         <div class="policy-grid">
           <div class="panel policy-control">
-            <p>The deterministic desk above never calls an LLM and works keyless. If you add your own API key in <a href="#assistant">⚙ AI model settings</a> below, this panel can ask your selected router for advisory copy/claims flags. Every flag must cite a public policy URL verified in the shipped dated <a href="./data/policy-snapshot.json" download>policy-snapshot.json</a>; flags with unknown rules or ungrounded links are rejected.</p>
+            <p>The deterministic desk above never calls an LLM and works keyless. If you add your own API key in <a href="#assistant">⚙ AI model settings</a> below, this panel sends the selected placement, language, copy fields and shipped snapshot rules to your selected router for advisory copy/claims flags. Every flag must cite a public policy URL verified in the shipped dated <a href="./data/policy-snapshot.json" download>policy-snapshot.json</a>; flags with unknown rules or ungrounded links are rejected.</p>
             <p id="policy-status" class="policy-status" role="status">Checking the optional assistant runtime…</p>
             <button type="button" id="policy-run-btn" class="button button-primary" disabled>Run optional LLM policy review</button>
-            <p class="small-note">The reference runtime stores a saved setup in this origin's localStorage and, on localhost/127.0.0.1/[::1], also mirrors it to a host cookie so setups follow local ports (see runtime/byok.js). Any page on that same host can read that cookie, and this browser sends it with requests to this host; use a small low-limit key for tests. Delete the saved setup in ⚙ AI model settings and close the tab when done. AdLint's own code does not log or export keys. No live inference runs unless you add your own key. Flags are not legal advice and provide no compliance, approval or ad-law assurance.</p>
+            <p class="small-note">AdLint's own code does not log or export keys. No live inference runs unless you add your own key. Flags are advisory only: not legal advice and no compliance, approval or ad-law assurance.</p>
           </div>
           <div class="panel policy-output" aria-live="polite">
             <h3>Optional LLM output</h3>
@@ -197,10 +197,10 @@
             <p class="eyebrow">Open agentic web</p>
             <h2 id="assistant-heading">Ask the AdLint assistant</h2>
           </div>
-          <p class="section-note">A front agent with three specialists sharing the same pure deterministic core. All website actions are read-only.</p>
+          <p class="section-note">A front agent with five specialists sharing the same pure deterministic core. All seven website actions are read-only.</p>
         </div>
         <p>The assistant can run a preflight for a placement, read the current desk draft, review English/Arabic direction and punctuation, read the dated policy snapshot and suggest rewrites. It never uploads, publishes or edits ads. The desk above works even if the assistant fails to load.</p>
-        <p class="assistant-note">Chat messages and the copy or page facts you ask it to check are sent to the LLM provider you choose in <strong>⚙ AI model settings</strong>. The reference runtime sends your key only to the selected router, but it stores the saved setup in this origin's localStorage and, on <code>localhost</code>/<code>127.0.0.1</code>/<code>[::1]</code>, also mirrors it to a host cookie so setups follow local ports (see <code>runtime/byok.js</code>). Any page on that same host can read that cookie, and the browser sends it with requests to this host; shared-origin risk applies on loopback. Use a low-limit key for local tests, delete the saved setup in settings and close the tab when done. The deterministic desk works without any key.</p>
+        <p class="assistant-note">Chat messages and the copy or page facts you ask it to check are sent to the LLM provider you choose in <strong>⚙ AI model settings</strong>. Key storage and removal details appear in the optional LLM panel above. The deterministic desk works without any key.</p>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load; the deterministic desk above still works.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
@@ -222,8 +222,7 @@
         <div class="method-grid">
           <article class="panel">
             <h3>Official rules vs editorial heuristics</h3>
-            <p>Every check carries an <strong>official</strong> or <strong>editorial</strong> tag. Official numbers and limits come from the dated public pages listed below and link to their source. Editorial items include safe-zone percentages where a platform publishes no percentage, the 20%/35% overlay text-coverage guide, Arabic readability thresholds, file-size headroom warnings and character-count assumptions. They are design/preflight heuristics, not platform rules and not predictions of approval.</p>
-            <p>This tool does not OCR text baked into uploaded media, does not know your account, market or objective, and cannot guarantee ad approval, compliance or legality. Policy-risk flags are informational only and are not legal advice.</p>
+            <p>Every check carries an <strong>official</strong> requirement, <strong>official</strong> recommendation or <strong>editorial</strong> tag. Official numbers and limits link to the dated public pages below. Editorial items — such as safe-zone percentages where a platform publishes none, the 20%/35% overlay coverage guide, Arabic readability thresholds, file-size headroom warnings and character-count assumptions — are labelled preflight heuristics, not platform rules and not predictions of approval.</p>
           </article>
           <article class="panel">
             <h3>Open community data pack</h3>
@@ -250,12 +249,11 @@
         <article class="panel limits-panel">
           <h3>Honest limits &amp; architecture</h3>
           <ul>
-            <li>Static, client-side site compatible with a <code>/adlint-web-agent/</code> subpath; no server-side database, analytics or third-party scripts.</li>
-            <li>Keyless deterministic checks and sample results run entirely from the shipped data pack and pure core; no network requests leave the page.</li>
-            <li>Optional LLM policy review and the chat assistant require a visitor-supplied key in the reference runtime's settings panel; this project ran no live inference. Tests use a local mock router and scripted models.</li>
-            <li>The assistant's five website actions are all <code>read</code>; only <code>adlint_preflight</code> is shared cross-origin through <code>bridge/</code> with read-only access. There are no irreversible actions and no publishing.</li>
-            <li>Exports are local browser downloads only. The page does not persist drafts. The reference runtime stores BYOK settings in origin localStorage and, on loopback hosts, also in a host cookie (runtime/byok.js); delete the setup and close the tab to remove it. Shared-host/loopback cookie risk is documented above.</li>
-            <li>GitHub Pages fallback: <code>.nojekyll</code> is included and <code>index.html</code> carries a restrictive CSP meta tag. Pages cannot set custom response headers, so the worker CSP, bridge framing policy and public-file CORS rely on the host; verify headers on the chosen host before publishing. The meta CSP covers only the main page.</li>
+            <li>No OCR: overlay coverage is a bounding-box heuristic and the image text-like estimate is a rough heuristic.</li>
+            <li>The policy snapshot is dated; optional LLM flags are advisory only — not legal advice, compliance or approval.</li>
+            <li>Official, recommendation and editorial thresholds are labelled; editorial heuristics are not platform rules.</li>
+            <li>Seven read-only actions; only metadata-only, single-placement <code>adlint_preflight</code> is shared cross-origin through <code>bridge/</code>.</li>
+            <li>Exports are local browser downloads only; no upload or persisted draft.</li>
             <li>The reference browser runtime is copied unchanged from the pinned upstream agentic-web repository under Apache-2.0; see <a href="./NOTICE">NOTICE</a> and <code>runtime/README.md</code>.</li>
           </ul>
         </article>
