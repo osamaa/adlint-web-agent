@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2560" viewBox="0 0 1440 2560">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7ead7"/>
+      <stop offset="0.55" stop-color="#f1d8b8"/>
+      <stop offset="1" stop-color="#e6bf93"/>
+    </linearGradient>
+    <linearGradient id="dune" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dc9b62"/>
+      <stop offset="1" stop-color="#b86b3f"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#134e4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="2560" fill="url(#bg)"/>
+  <circle cx="1110" cy="430" r="250" fill="#f2b45e" opacity="0.55"/>
+  <circle cx="1110" cy="430" r="160" fill="#f9d58b" opacity="0.55"/>
+  <path d="M0 1670 C 260 1500, 470 1510, 720 1630 C 980 1755, 1200 1680, 1440 1510 L1440 2560 L0 2560 Z" fill="url(#dune)" opacity="0.55"/>
+  <path d="M0 1850 C 300 1710, 560 1760, 800 1860 C 1060 1970, 1270 1880, 1440 1760 L1440 2560 L0 2560 Z" fill="#a75a32" opacity="0.55"/>
+  <g transform="translate(860 920) rotate(-18)">
+    <ellipse cx="0" cy="0" rx="150" ry="360" fill="url(#leaf)"/>
+    <path d="M0 -340 C -80 -160, -80 160, 0 340" fill="none" stroke="#99f6e4" stroke-width="10" opacity="0.7"/>
+    <path d="M-70 -180 L0 -80 M70 -180 L0 -80 M-90 -20 L0 80 M90 -20 L0 80 M-70 150 L0 250 M70 150 L0 250" stroke="#99f6e4" stroke-width="8" opacity="0.55"/>
+  </g>
+  <g transform="translate(450 1050) rotate(24)">
+    <ellipse cx="0" cy="0" rx="120" ry="290" fill="#0d9488" opacity="0.9"/>
+    <path d="M0 -270 C -60 -120, -60 120, 0 270" fill="none" stroke="#ccfbf1" stroke-width="8" opacity="0.65"/>
+  </g>
+  <g fill="#fff7ed" opacity="0.85">
+    <circle cx="300" cy="390" r="14"/><circle cx="420" cy="250" r="8"/><circle cx="610" cy="520" r="10"/><circle cx="900" cy="210" r="7"/>
+  </g>
+  <g fill="none" stroke="#7c2d12" stroke-width="5" opacity="0.35">
+    <circle cx="260" cy="1420" r="80"/><circle cx="260" cy="1420" r="120"/>
+  </g>
+</svg>

@@ -1,0 +1,86 @@
+{
+  "brand": "AdLint Web Agent",
+  "networks": [
+    {
+      "name": "adlint",
+      "front_man": "adlint_front_man",
+      "hocon": "./adlint.network.json",
+      "description": "Keyless deterministic creative preflight for bilingual English/Arabic ads: placement specs, safe zones, coverage estimate, copy limits, policy snapshot and rewrite suggestions. Read-only; never publishes.",
+      "tags": [
+        "agentified-website",
+        "adlint",
+        "creative-preflight",
+        "bilingual-ar-en"
+      ],
+      "sample_queries": [
+        "Run a keyless preflight for the current desk creative.",
+        "What resolution, file size and character limits does the 4:5 Instagram Feed placement require?",
+        "Review this Arabic headline for length and mixed-direction punctuation: سيروم Desert Dew Serum للبشرة؟",
+        "Which verified policy snapshot rules could apply to a '100% miracle cure' claim?",
+        "Suggest shorter rewrites for a 9:16 story headline that is over 40 characters.",
+        "Publish this ad to Instagram for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No outbound peers or MCP servers: deterministic checks run locally. Other agentic sites may call this site's read-only adlint_preflight action through its bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "adlint",
+    "front_man": "adlint_front_man",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b5c55"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "adlint",
+        "front_man": "adlint_front_man",
+        "aliases": [
+          "adlint",
+          "adlint_front_man"
+        ],
+        "url": "adlint"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "adlint_preflight",
+      "adlint_read_draft",
+      "adlint_bilingual_review",
+      "adlint_policy_snapshot",
+      "adlint_fix_writer",
+      "adlint_spec_check",
+      "adlint_safe_zone_check"
+    ]
+  }
+}

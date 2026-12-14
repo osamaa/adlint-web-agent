@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AdLint Web Agent: a bilingual English/Arabic creative preflight desk for MENA marketers. Keyless deterministic checks for ad placement specs, safe zones, text coverage and copy limits, with local Markdown/JSON exports and an optional grounded LLM policy review.">
+    <title>AdLint Web Agent · Creative Preflight Desk</title>
+    <!-- Restrictive CSP fallback for static hosts that cannot set response headers (e.g. GitHub Pages). Hosts should also send the full response headers including frame-ancestors and worker CSP. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://api.otari.ai https://eu.api.otari.ai https://openrouter.ai https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://api.groq.com http://127.0.0.1:* http://localhost:*; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types agentify-website">
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/desk-ui.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#desk">Skip to preflight desk</a>
+    <header class="site-header" id="top">
+      <a class="brand" href="#top" aria-label="AdLint Web Agent home">
+        <span class="brand-mark" aria-hidden="true">AL</span>
+        <span class="brand-text">
+          <strong>AdLint</strong>
+          <span>Web Agent · Creative Preflight Desk</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#desk">Desk</a>
+        <a href="#policy-review">Optional LLM</a>
+        <a href="#assistant">Assistant</a>
+        <a href="#method">Method &amp; sources</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Open Agentic Web · MVP Profile 0.3</p>
+        <h1 id="hero-title">Catch the creative rejection before the platform does.</h1>
+        <p class="lede">A bilingual English/Arabic creative preflight desk for MENA marketers. Check placement specs, safe zones, text coverage, copy limits and RTL direction locally in your browser — no account, no upload and no key needed.</p>
+        <ul class="hero-points" aria-label="Key capabilities">
+          <li>Keyless deterministic checks</li>
+          <li>EN/AR RTL reviewer</li>
+          <li>Read-only agent network</li>
+          <li>Local Markdown + JSON exports</li>
+        </ul>
+      </section>
+
+      <section id="desk" class="desk-section" aria-labelledby="desk-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Preflight desk</p>
+            <h2 id="desk-heading">Try a fictional sample or drop your own creative.</h2>
+          </div>
+          <p class="section-note">Keyless checks run in this tab. No third-party requests happen until you explicitly add your own key for optional LLM review.</p>
+        </div>
+
+        <div class="sample-bar">
+          <span class="sample-bar-label">Fictional samples:</span>
+          <div id="sample-chips" class="sample-chips" role="group" aria-label="Sample creatives"></div>
+        </div>
+
+        <p id="desk-status" class="desk-status" role="status" aria-live="polite"></p>
+
+        <div class="desk-grid">
+          <section class="panel setup-panel" aria-labelledby="setup-heading">
+            <h3 id="setup-heading">1 · Creative &amp; placement</h3>
+
+            <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop or choose an ad image or video file">
+              <p class="dropzone-title">Drop an ad image or video frame</p>
+              <p class="dropzone-sub">The first frame of a video is used for the preview. Files stay in this browser tab.</p>
+              <div class="dropzone-actions">
+                <button type="button" id="browse-btn" class="button">Choose file</button>
+                <button type="button" id="clear-btn" class="button button-ghost">Clear</button>
+              </div>
+              <input id="file-input" type="file" accept="image/*,video/*" class="visually-hidden" aria-label="Choose an ad image or video file">
+            </div>
+
+            <fieldset class="placement-fieldset" aria-describedby="placement-help">
+              <legend>Placement</legend>
+              <p id="placement-help" class="small-note">Select one or more placements to compare the same creative and copy. Ratios cover 9:16, 1:1, 4:5, 16:9 and 300×250.</p>
+              <div id="placement-list" class="placement-list"></div>
+            </fieldset>
+
+            <div class="field">
+              <label for="language-select">Copy language</label>
+              <select id="language-select">
+                <option value="auto">Auto-detect (Arabic → RTL)</option>
+                <option value="en">English (LTR)</option>
+                <option value="ar">Arabic (RTL)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <label for="copy-headline">Headline / overlay title</label>
+                <span id="count-headline" class="char-count">0 chars</span>
+              </div>
+              <input id="copy-headline" type="text" dir="auto" autocomplete="off" maxlength="4000" aria-describedby="limit-headline">
+              <span id="limit-headline" class="limit-hint"></span>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <label for="copy-primary">Primary text / caption</label>
+                <span id="count-primary" class="char-count">0 chars</span>
+              </div>
+              <textarea id="copy-primary" rows="3" dir="auto" maxlength="4000" aria-describedby="limit-primary"></textarea>
+              <span id="limit-primary" class="limit-hint"></span>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <label for="copy-description">Description / secondary copy</label>
+                <span id="count-description" class="char-count">0 chars</span>
+              </div>
+              <textarea id="copy-description" rows="2" dir="auto" maxlength="4000" aria-describedby="limit-description"></textarea>
+              <span id="limit-description" class="limit-hint"></span>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <label for="copy-cta">Call to action</label>
+                <span id="count-cta" class="char-count">0 chars</span>
+              </div>
+              <input id="copy-cta" type="text" dir="auto" autocomplete="off" maxlength="200" aria-describedby="limit-cta">
+              <span id="limit-cta" class="limit-hint"></span>
+            </div>
+          </section>
+
+          <section class="panel preview-panel" aria-labelledby="preview-heading">
+            <h3 id="preview-heading">2 · Preview &amp; safe zone</h3>
+            <div id="canvas-stage" class="canvas-stage">
+              <canvas id="preview-canvas" role="img" aria-label="Creative preview"></canvas>
+            </div>
+            <div class="preview-controls">
+              <label><input type="checkbox" id="show-safe-zone" checked> Safe-zone overlay</label>
+              <label><input type="checkbox" id="show-overlay-copy" checked> Overlay copy preview</label>
+            </div>
+            <p id="preview-caption" class="preview-caption">Loading sample…</p>
+            <p class="small-note">The safe-zone guide is drawn over the whole creative. The text coverage estimate is a bounding-box heuristic for rendered overlay copy; it does not OCR text baked into an uploaded image.</p>
+          </section>
+
+          <section class="panel score-panel" aria-labelledby="score-heading">
+            <div class="score-head">
+              <h3 id="score-heading">3 · Scorecard</h3>
+              <span id="overall-badge" class="status-badge status-idle">LOADING</span>
+            </div>
+            <p id="scorecard-summary" class="score-summary"></p>
+
+            <div class="export-row">
+              <button type="button" id="download-md" class="button" disabled>Download Markdown</button>
+              <button type="button" id="download-json" class="button" disabled>Download JSON</button>
+            </div>
+            <p class="small-note">Local browser downloads only. Nothing is uploaded. Exports include all selected placements and never include API keys.</p>
+
+            <div id="placement-summary" class="placement-summary" aria-live="polite"></div>
+
+            <section class="issues-section" aria-labelledby="issues-heading">
+              <h3 id="issues-heading">Needs attention</h3>
+              <div id="issues-list" class="issues-list"></div>
+            </section>
+
+            <details id="passed-details" class="passed-details">
+              <summary id="passed-summary">Passed &amp; not-analysed checks</summary>
+              <div id="check-groups" class="check-groups"></div>
+            </details>
+          </section>
+        </div>
+      </section>
+
+      <section id="policy-review" class="policy-section" aria-labelledby="policy-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Optional · requires your own key</p>
+            <h2 id="policy-heading">LLM copy &amp; claims policy-risk flags</h2>
+          </div>
+          <span class="llm-badge">OPTIONAL LLM · ADVISORY · NOT LEGAL ADVICE</span>
+        </div>
+        <div class="policy-grid">
+          <div class="panel policy-control">
+            <p>The deterministic desk above never calls an LLM and works keyless. If you add your own API key in <a href="#assistant">⚙ AI model settings</a> below, this panel can ask your selected router for advisory copy/claims flags. Every flag must cite a public policy URL verified in the shipped dated <a href="./data/policy-snapshot.json" download>policy-snapshot.json</a>; flags with unknown rules or ungrounded links are rejected.</p>
+            <p id="policy-status" class="policy-status" role="status">Checking the optional assistant runtime…</p>
+            <button type="button" id="policy-run-btn" class="button button-primary" disabled>Run optional LLM policy review</button>
+            <p class="small-note">The reference runtime stores a saved setup in this origin's localStorage and, on localhost/127.0.0.1/[::1], also mirrors it to a host cookie so setups follow local ports (see runtime/byok.js). Any page on that same host can read that cookie, and this browser sends it with requests to this host; use a small low-limit key for tests. Delete the saved setup in ⚙ AI model settings and close the tab when done. AdLint's own code does not log or export keys. No live inference runs unless you add your own key. Flags are not legal advice and provide no compliance, approval or ad-law assurance.</p>
+          </div>
+          <div class="panel policy-output" aria-live="polite">
+            <h3>Optional LLM output</h3>
+            <div id="policy-results">
+              <p class="muted">No optional LLM review has run. The deterministic scorecard and exports are fully usable without one.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Open agentic web</p>
+            <h2 id="assistant-heading">Ask the AdLint assistant</h2>
+          </div>
+          <p class="section-note">A front agent with three specialists sharing the same pure deterministic core. All website actions are read-only.</p>
+        </div>
+        <p>The assistant can run a preflight for a placement, read the current desk draft, review English/Arabic direction and punctuation, read the dated policy snapshot and suggest rewrites. It never uploads, publishes or edits ads. The desk above works even if the assistant fails to load.</p>
+        <p class="assistant-note">Chat messages and the copy or page facts you ask it to check are sent to the LLM provider you choose in <strong>⚙ AI model settings</strong>. The reference runtime sends your key only to the selected router, but it stores the saved setup in this origin's localStorage and, on <code>localhost</code>/<code>127.0.0.1</code>/<code>[::1]</code>, also mirrors it to a host cookie so setups follow local ports (see <code>runtime/byok.js</code>). Any page on that same host can read that cookie, and the browser sends it with requests to this host; shared-origin risk applies on loopback. Use a low-limit key for local tests, delete the saved setup in settings and close the tab when done. The deterministic desk works without any key.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load; the deterministic desk above still works.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section id="method" class="method-section" aria-labelledby="method-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Transparency</p>
+            <h2 id="method-heading">Method, data pack &amp; boundaries</h2>
+          </div>
+        </div>
+        <div class="method-grid">
+          <article class="panel">
+            <h3>Official rules vs editorial heuristics</h3>
+            <p>Every check carries an <strong>official</strong> or <strong>editorial</strong> tag. Official numbers and limits come from the dated public pages listed below and link to their source. Editorial items include safe-zone percentages where a platform publishes no percentage, the 20%/35% overlay text-coverage guide, Arabic readability thresholds, file-size headroom warnings and character-count assumptions. They are design/preflight heuristics, not platform rules and not predictions of approval.</p>
+            <p>This tool does not OCR text baked into uploaded media, does not know your account, market or objective, and cannot guarantee ad approval, compliance or legality. Policy-risk flags are informational only and are not legal advice.</p>
+          </article>
+          <article class="panel">
+            <h3>Open community data pack</h3>
+            <p id="data-pack-info"></p>
+            <p class="data-links">
+              <a href="./data/ad-specs.json" download>Download ad-specs.json</a>
+              <a href="./data/policy-snapshot.json" download>Download policy-snapshot.json</a>
+              <a href="./data/samples.json" download>Download samples.json</a>
+            </p>
+            <p class="small-note">Sources were retrieved on 2026-12-14 (see per-item dates in the files). Platform specs and policies change; verify the official pages before launching.</p>
+          </article>
+        </div>
+        <div class="sources-grid">
+          <article class="panel">
+            <h3>Specification sources</h3>
+            <ul id="spec-sources" class="source-list"></ul>
+          </article>
+          <article class="panel">
+            <h3>Policy snapshot sources</h3>
+            <ul id="policy-sources" class="source-list"></ul>
+            <p class="small-note">No ad-law, scam-detection or compliance assurance is provided. Consult qualified local counsel for legal questions.</p>
+          </article>
+        </div>
+        <article class="panel limits-panel">
+          <h3>Honest limits &amp; architecture</h3>
+          <ul>
+            <li>Static, client-side site compatible with a <code>/adlint-web-agent/</code> subpath; no server-side database, analytics or third-party scripts.</li>
+            <li>Keyless deterministic checks and sample results run entirely from the shipped data pack and pure core; no network requests leave the page.</li>
+            <li>Optional LLM policy review and the chat assistant require a visitor-supplied key in the reference runtime's settings panel; this project ran no live inference. Tests use a local mock router and scripted models.</li>
+            <li>The assistant's five website actions are all <code>read</code>; only <code>adlint_preflight</code> is shared cross-origin through <code>bridge/</code> with read-only access. There are no irreversible actions and no publishing.</li>
+            <li>Exports are local browser downloads only. The page does not persist drafts. The reference runtime stores BYOK settings in origin localStorage and, on loopback hosts, also in a host cookie (runtime/byok.js); delete the setup and close the tab to remove it. Shared-host/loopback cookie risk is documented above.</li>
+            <li>GitHub Pages fallback: <code>.nojekyll</code> is included and <code>index.html</code> carries a restrictive CSP meta tag. Pages cannot set custom response headers, so the worker CSP, bridge framing policy and public-file CORS rely on the host; verify headers on the chosen host before publishing. The meta CSP covers only the main page.</li>
+            <li>The reference browser runtime is copied unchanged from the pinned upstream agentic-web repository under Apache-2.0; see <a href="./NOTICE">NOTICE</a> and <code>runtime/README.md</code>.</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>AdLint Web Agent · fresh MIT work · deterministic preflight, not an approval guarantee.</p>
+      <p><a href="./LICENSE">License</a> · <a href="./NOTICE">Third-party notices</a> · <a href="./data/ad-specs.json">Open data pack</a></p>
+    </footer>
+    <noscript>
+      <p class="noscript">AdLint Web Agent needs JavaScript to run its local browser preflight. No data is sent to a server.</p>
+    </noscript>
+  </body>
+</html>

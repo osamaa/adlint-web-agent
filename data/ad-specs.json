@@ -1,0 +1,454 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "adlint-ad-specs",
+  "snapshot_date": "2026-12-14",
+  "retrieved_at": "2026-12-14T17:40:00Z",
+  "disclaimer": "Public specification snapshot for preflight guidance. Platform rules and creative specs change and can vary by objective, market and account. Always check the official source before launching. Editorial thresholds are heuristics, not platform rules. A fail means a snapshot rule appears unmet; it is not a promise that a platform will reject the ad, and a pass does not assure approval. Values the cited source labels as recommendations produce warnings, not hard failures.",
+  "enforcement_legend": {
+    "requirement": "Official maximum/technical limit stated as a requirement or maximum in the cited source; exceeding it fails this snapshot check.",
+    "recommendation": "Official value published as a recommendation in the cited source; exceeding it warns but is not a hard rejection limit.",
+    "editorial": "Editorial preflight guideline, not a platform rule; exceeding it warns."
+  },
+  "byte_units": {
+    "MB": 1048576,
+    "KB": 1024,
+    "note": "MB and KB here are binary units used consistently by the deterministic evaluator. Platform counters may use decimal units; this technical assumption is editorial."
+  },
+  "editorial_thresholds": {
+    "text_coverage_warn_pct": 20,
+    "text_coverage_fail_pct": 35,
+    "safe_zone_warn_outside_fraction": 0.25,
+    "file_size_warn_fraction": 0.8,
+    "character_near_limit_fraction": 0.9,
+    "arabic_readability_ratio": 0.8,
+    "aspect_tolerance_pct_when_unspecified": 1,
+    "image_text_like_warn_pct": 20,
+    "note": "Editorial preflight heuristics only. They are not platform rules, legal advice, or predictions of ad approval or rejection. Meta's current safe-zone help no longer states a 20% text rule; the coverage thresholds and rough image text-like estimate here are readability/design guides."
+  },
+  "sources": [
+    {
+      "id": "meta_ig_story_image",
+      "publisher": "Meta",
+      "title": "Awareness Image ad specs on Instagram Stories | Facebook Ads Guide",
+      "url": "https://www.facebook.com/business/ads-guide/image/instagram-story",
+      "resolved_url": "https://www.facebook.com/business/ads-guide/update/image/instagram-story",
+      "retrieved_at": "2026-12-14",
+      "http_status": 200,
+      "verified": true,
+      "supports": [
+        "9:16 ratio",
+        "1440 x 2560 recommended pixels",
+        "30 MB image max",
+        "minimum width 500 px",
+        "1% aspect tolerance",
+        "primary text 125 characters recommendation",
+        "safe zone 14% top / 35% bottom / 6% sides"
+      ]
+    },
+    {
+      "id": "meta_ig_story_video",
+      "publisher": "Meta",
+      "title": "Awareness Video ad specs on Instagram Stories | Facebook Ads Guide",
+      "url": "https://www.facebook.com/business/ads-guide/video/instagram-story",
+      "resolved_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-story",
+      "retrieved_at": "2026-12-14",
+      "http_status": 200,
+      "verified": true,
+      "supports": [
+        "9:16 ratio",
+        "1440 x 2560 recommended pixels",
+        "4 GB video max",
+        "1 second to 60 minutes duration",
+        "minimum width 250 px",
+        "primary text 125 characters recommendation",
+        "safe zone 14% top / 35% bottom / 6% sides"
+      ]
+    },
+    {
+      "id": "meta_ig_feed_image",
+      "publisher": "Meta",
+      "title": "Awareness Image ad specs on Instagram feed | Facebook Ads Guide",
+      "url": "https://www.facebook.com/business/ads-guide/image/instagram-feed",
+      "retrieved_at": "2026-12-14",
+      "http_status": 200,
+      "verified": true,
+      "supports": [
+        "4:5 ratio",
+        "1440 x 1800 recommended pixels",
+        "30 MB image max",
+        "minimum width 500 px",
+        "1% aspect tolerance",
+        "primary text 125 characters recommendation",
+        "headline 40 characters recommendation",
+        "up to 30 hashtags"
+      ]
+    },
+    {
+      "id": "meta_fb_feed_image",
+      "publisher": "Meta",
+      "title": "Awareness Image ad specs on Facebook Feed | Facebook Ads Guide",
+      "url": "https://www.facebook.com/business/ads-guide/image/facebook-feed",
+      "retrieved_at": "2026-12-14",
+      "http_status": 200,
+      "verified": true,
+      "supports": [
+        "4:5 ratio",
+        "1440 x 1800 recommended pixels",
+        "30 MB image max",
+        "minimum width 600 px and minimum height 750 px",
+        "3% aspect tolerance",
+        "primary text 50-150 characters recommendation",
+        "headline 27 characters recommendation"
+      ]
+    },
+    {
+      "id": "meta_fb_feed_video",
+      "publisher": "Meta",
+      "title": "Awareness Video ad specs on Facebook Feed | Facebook Ads Guide",
+      "url": "https://www.facebook.com/business/ads-guide/video/facebook-feed",
+      "retrieved_at": "2026-12-14",
+      "http_status": 200,
+      "verified": true,
+      "supports": [
+        "4:5 ratio",
+        "1440 x 1800 recommended pixels",
+        "4 GB video max",
+        "1 second to 241 minutes duration",
+        "minimum width 120 px and minimum height 120 px",
+        "primary text 50-150 characters recommendation",
+        "headline 27 characters recommendation"
+      ]
+    },
+    {
+      "id": "meta_help_safe_zone",
+      "publisher": "Meta",
+      "title": "About text overlays and the safe zone for ads on Facebook and Instagram | Meta Business Help Center",
+      "url": "https://www.facebook.com/business/help/980593475366490",
+      "retrieved_at": "2026-12-14",
+      "http_status": 200,
+      "verified": true,
+      "supports": [
+        "Keep 9:16 Stories/Reels edges free of key creative elements, text and logos",
+        "For non-9:16 Instagram Feed ads keep bottom and side edges free",
+        "Reels disclaimers: leave bottom 40% free of text, logos and key elements"
+      ]
+    },
+    {
+      "id": "meta_help_aspect_ratios",
+      "publisher": "Meta",
+      "title": "Best practices for aspect ratios in Meta ads | Meta Business Help Center",
+      "url": "https://www.facebook.com/business/help/103816146375741",
+      "retrieved_at": "2026-12-14",
+      "http_status": 200,
+      "verified": true,
+      "supports": [
+        "1:1 and 4:5 supported for Feed images and videos",
+        "9:16 recommended for Stories, Status and Reels",
+        "9:16 recommended for Facebook reel in-stream"
+      ]
+    },
+    {
+      "id": "google_uploaded_display_specs",
+      "publisher": "Google",
+      "title": "Uploaded display ads specifications - Google Ads Help",
+      "url": "https://support.google.com/google-ads/answer/1722096?hl=en",
+      "retrieved_at": "2026-12-14",
+      "http_status": 200,
+      "verified": true,
+      "supports": [
+        "GIF, JPG, PNG image formats",
+        "150 KB maximum image file size",
+        "300 x 250 inline rectangle ad size",
+        "animated GIF max 30 seconds and slower than 5 FPS"
+      ]
+    },
+    {
+      "id": "google_demandgen_creative_specs",
+      "publisher": "Google",
+      "title": "Demand Gen campaign creative: Asset specifications and guidelines - Google Ads Help",
+      "url": "https://support.google.com/google-ads/answer/13704860?hl=en",
+      "retrieved_at": "2026-12-14",
+      "http_status": 200,
+      "verified": true,
+      "supports": [
+        "Demand Gen image specs: square 1:1 1200x1200 recommended (min 300x300), max 5 MB",
+        "Demand Gen video specs: 16:9 1920x1080, 1:1 1080x1080, 4:5 1080x1350, 9:16 1080x1920",
+        "Video max file size 256 GB, minimum duration 5 seconds"
+      ]
+    },
+    {
+      "id": "google_demandgen_text_specs",
+      "publisher": "Google",
+      "title": "Demand Gen campaigns specs and format requirements - Google Ads Help",
+      "url": "https://support.google.com/google-ads/answer/17091672?hl=en",
+      "retrieved_at": "2026-12-14",
+      "http_status": 200,
+      "verified": true,
+      "supports": [
+        "Business name 25 characters",
+        "Headlines 40 characters (at least one headline 30 or fewer recommended to serve on Display)",
+        "Descriptions 90 characters",
+        "Image 1:1 1200x1200 recommended (min 300x300)",
+        "Video 16:9, 9:16, 4:5, 1:1 recommended length 10-60 seconds"
+      ]
+    }
+  ],
+  "placements": [
+    {
+      "id": "meta_ig_stories_9x16",
+      "label": "Instagram Stories — 9:16",
+      "platform": "Instagram (Meta)",
+      "placement": "Stories",
+      "ratio": "9:16",
+      "ratio_value": 0.5625,
+      "mediaTypes": ["image", "video"],
+      "fileTypesByMedia": {
+        "image": ["jpg", "jpeg", "png"],
+        "video": ["mp4", "mov", "gif"]
+      },
+      "dimensions": {
+        "recommended": { "width": 1440, "height": 2560 },
+        "minByMedia": {
+          "image": { "width": 500, "height": null },
+          "video": { "width": 250, "height": null }
+        },
+        "tolerancePct": 1,
+        "toleranceProvenance": "official",
+        "provenance": "official",
+        "source_ids": ["meta_ig_story_image", "meta_ig_story_video"]
+      },
+      "fileSizeByMedia": {
+        "image": { "maxMB": 30, "provenance": "official", "source_id": "meta_ig_story_image" },
+        "video": { "maxMB": 4096, "label": "4 GB", "provenance": "official", "source_id": "meta_ig_story_video" }
+      },
+      "durationByMedia": {
+        "video": { "minSeconds": 1, "maxSeconds": 3600, "provenance": "official", "source_id": "meta_ig_story_video" }
+      },
+      "textLimits": {
+        "primary": { "max": 125, "provenance": "official", "enforcement": "recommendation", "source_id": "meta_ig_story_image", "note": "Meta Ads Guide lists primary text 125 characters under Text recommendations; over-limit warns, not a hard rejection limit." },
+        "headline": { "max": 40, "provenance": "editorial", "note": "The cited Stories guide lists primary text only; 40 characters is an editorial overlay-headline guideline." },
+        "description": { "max": 90, "provenance": "editorial", "note": "No description field is specified for Stories in the cited guide; editorial guideline." },
+        "cta": { "max": 20, "provenance": "editorial", "note": "Platform CTA labels are usually automated; editorial overlay-button guideline." }
+      },
+      "safeZone": {
+        "top": 0.14,
+        "right": 0.06,
+        "bottom": 0.35,
+        "left": 0.06,
+        "provenance": "official",
+        "source_ids": ["meta_ig_story_image", "meta_ig_story_video", "meta_help_safe_zone"],
+        "note": "Meta Ads Guide: leave roughly 14% top, 35% bottom and 6% each side free of text, logos and key elements."
+      }
+    },
+    {
+      "id": "meta_ig_feed_4x5",
+      "label": "Instagram Feed — 4:5",
+      "platform": "Instagram (Meta)",
+      "placement": "Feed (image)",
+      "ratio": "4:5",
+      "ratio_value": 0.8,
+      "mediaTypes": ["image"],
+      "fileTypesByMedia": { "image": ["jpg", "jpeg", "png"] },
+      "dimensions": {
+        "recommended": { "width": 1440, "height": 1800 },
+        "minByMedia": { "image": { "width": 500, "height": null } },
+        "tolerancePct": 1,
+        "toleranceProvenance": "official",
+        "provenance": "official",
+        "source_ids": ["meta_ig_feed_image", "meta_help_aspect_ratios"]
+      },
+      "fileSizeByMedia": {
+        "image": { "maxMB": 30, "provenance": "official", "source_id": "meta_ig_feed_image" }
+      },
+      "textLimits": {
+        "primary": { "max": 125, "provenance": "official", "enforcement": "recommendation", "source_id": "meta_ig_feed_image", "note": "Meta Ads Guide lists primary text 125 characters under Text recommendations; over-limit warns." },
+        "headline": { "max": 40, "provenance": "official", "enforcement": "recommendation", "source_id": "meta_ig_feed_image", "note": "Meta Ads Guide lists headline 40 characters under Text recommendations; over-limit warns." },
+        "description": { "max": 90, "provenance": "editorial", "note": "The cited guide lists primary text and headline; 90 is an editorial description guideline." },
+        "cta": { "max": 20, "provenance": "editorial", "note": "Platform CTA labels are usually automated; editorial overlay-button guideline." }
+      },
+      "safeZone": {
+        "top": 0.05,
+        "right": 0.05,
+        "bottom": 0.18,
+        "left": 0.05,
+        "provenance": "editorial",
+        "source_ids": ["meta_help_safe_zone"],
+        "note": "Meta help says to keep bottom and side edges free for non-9:16 Instagram Feed ads; the percentages are editorial guides, not published percentages."
+      }
+    },
+    {
+      "id": "meta_fb_feed_4x5",
+      "label": "Facebook Feed — 4:5",
+      "platform": "Facebook (Meta)",
+      "placement": "Feed",
+      "ratio": "4:5",
+      "ratio_value": 0.8,
+      "mediaTypes": ["image", "video"],
+      "fileTypesByMedia": {
+        "image": ["jpg", "jpeg", "png"],
+        "video": ["mp4", "mov", "gif"]
+      },
+      "dimensions": {
+        "recommended": { "width": 1440, "height": 1800 },
+        "minByMedia": {
+          "image": { "width": 600, "height": 750 },
+          "video": { "width": 120, "height": 120 }
+        },
+        "tolerancePct": 3,
+        "toleranceProvenance": "official",
+        "provenance": "official",
+        "source_ids": ["meta_fb_feed_image", "meta_fb_feed_video"]
+      },
+      "fileSizeByMedia": {
+        "image": { "maxMB": 30, "provenance": "official", "source_id": "meta_fb_feed_image" },
+        "video": { "maxMB": 4096, "label": "4 GB", "provenance": "official", "source_id": "meta_fb_feed_video" }
+      },
+      "durationByMedia": {
+        "video": { "minSeconds": 1, "maxSeconds": 14460, "label": "241 minutes", "provenance": "official", "source_id": "meta_fb_feed_video" }
+      },
+      "textLimits": {
+        "primary": { "min": 50, "max": 150, "minProvenance": "official", "provenance": "official", "enforcement": "recommendation", "source_id": "meta_fb_feed_image", "note": "Meta Ads Guide lists Primary text 50-150 characters under Text recommendations; over-limit warns, not a hard rejection limit." },
+        "headline": { "max": 27, "provenance": "official", "enforcement": "recommendation", "source_id": "meta_fb_feed_image", "note": "Meta Ads Guide lists Headline 27 characters under Text recommendations; over-limit warns." },
+        "description": { "max": 90, "provenance": "editorial", "note": "The cited guide lists primary text and headline; 90 is an editorial description guideline." },
+        "cta": { "max": 20, "provenance": "editorial", "note": "Platform CTA labels are usually automated; editorial overlay-button guideline." }
+      },
+      "safeZone": {
+        "top": 0.05,
+        "right": 0.05,
+        "bottom": 0.18,
+        "left": 0.05,
+        "provenance": "editorial",
+        "source_ids": ["meta_help_safe_zone"],
+        "note": "Meta help says to keep bottom and side edges free for non-9:16 Feed ads; the percentages are editorial guides, not published percentages."
+      }
+    },
+    {
+      "id": "google_demandgen_1x1",
+      "label": "Google Demand Gen — 1:1 image",
+      "platform": "Google Ads",
+      "placement": "Demand Gen square image",
+      "ratio": "1:1",
+      "ratio_value": 1,
+      "mediaTypes": ["image"],
+      "fileTypesByMedia": { "image": ["jpg", "jpeg", "png"] },
+      "dimensions": {
+        "recommended": { "width": 1200, "height": 1200 },
+        "minByMedia": { "image": { "width": 300, "height": 300 } },
+        "tolerancePct": 1,
+        "toleranceProvenance": "editorial",
+        "provenance": "official",
+        "source_ids": ["google_demandgen_creative_specs", "google_demandgen_text_specs"]
+      },
+      "fileSizeByMedia": {
+        "image": { "maxMB": 5, "provenance": "official", "source_id": "google_demandgen_creative_specs" }
+      },
+      "textLimits": {
+        "primary": { "max": 90, "provenance": "official", "enforcement": "requirement", "source_id": "google_demandgen_text_specs", "note": "Maps to Google Ads Descriptions, listed as Maximum length 90 characters." },
+        "headline": { "max": 40, "provenance": "official", "enforcement": "requirement", "source_id": "google_demandgen_text_specs", "note": "Listed as Maximum length 40 characters; Google recommends at least one headline of 30 characters or fewer for Display." },
+        "description": { "max": 90, "provenance": "official", "enforcement": "requirement", "source_id": "google_demandgen_text_specs", "note": "Maps to Google Ads Descriptions, listed as Maximum length 90 characters." },
+        "cta": { "max": 20, "provenance": "editorial", "note": "Google supplies automated calls to action; this is an overlay-button guideline." }
+      },
+      "safeZone": {
+        "top": 0.05,
+        "right": 0.05,
+        "bottom": 0.05,
+        "left": 0.05,
+        "provenance": "editorial",
+        "note": "No percentage safe zone is published in the cited Google square-image spec; 5% edges is an editorial readability guide."
+      }
+    },
+    {
+      "id": "google_demandgen_16x9",
+      "label": "Google Demand Gen — 16:9 video",
+      "platform": "Google Ads",
+      "placement": "Demand Gen horizontal video",
+      "ratio": "16:9",
+      "ratio_value": 1.7777777777777777,
+      "mediaTypes": ["video"],
+      "fileTypesByMedia": { "video": ["mp4", "mpg", "mpeg"] },
+      "dimensions": {
+        "recommended": { "width": 1920, "height": 1080 },
+        "minByMedia": { "video": { "width": null, "height": null } },
+        "editorialMinByMedia": {
+          "video": { "width": 640, "height": 360, "provenance": "editorial", "note": "The cited Google source lists recommended HD pixels without a minimum; 640x360 is an editorial floor to catch very small frames." }
+        },
+        "tolerancePct": 1,
+        "toleranceProvenance": "editorial",
+        "provenance": "official",
+        "source_ids": ["google_demandgen_creative_specs", "google_demandgen_text_specs"]
+      },
+      "fileSizeByMedia": {
+        "video": { "maxMB": 262144, "label": "256 GB", "provenance": "official", "source_id": "google_demandgen_creative_specs" }
+      },
+      "durationByMedia": {
+        "video": {
+          "minSeconds": 5,
+          "recommendedMinSeconds": 10,
+          "recommendedMaxSeconds": 60,
+          "provenance": "official",
+          "source_id": "google_demandgen_creative_specs",
+          "source_ids": ["google_demandgen_creative_specs", "google_demandgen_text_specs"]
+        }
+      },
+      "textLimits": {
+        "primary": { "max": 90, "provenance": "official", "enforcement": "requirement", "source_id": "google_demandgen_text_specs", "note": "Maps to Google Ads Descriptions, listed as Maximum length 90 characters." },
+        "headline": { "max": 40, "provenance": "official", "enforcement": "requirement", "source_id": "google_demandgen_text_specs", "note": "Listed as Maximum length 40 characters; Google recommends at least one headline of 30 characters or fewer for Display." },
+        "description": { "max": 90, "provenance": "official", "enforcement": "requirement", "source_id": "google_demandgen_text_specs", "note": "Maps to Google Ads Descriptions, listed as Maximum length 90 characters." },
+        "cta": { "max": 20, "provenance": "editorial", "note": "Google supplies automated calls to action; this is an overlay-button guideline." }
+      },
+      "safeZone": {
+        "top": 0.05,
+        "right": 0.05,
+        "bottom": 0.05,
+        "left": 0.05,
+        "provenance": "editorial",
+        "note": "No percentage safe zone is published in the cited Google 16:9 video spec; 5% edges is an editorial readability guide."
+      }
+    },
+    {
+      "id": "google_display_300x250",
+      "label": "Google Display — 300×250",
+      "platform": "Google Ads",
+      "placement": "Uploaded display inline rectangle",
+      "ratio": "300:250",
+      "ratio_value": 1.2,
+      "mediaTypes": ["image"],
+      "fileTypesByMedia": { "image": ["jpg", "jpeg", "png", "gif"] },
+      "exactDimensions": { "width": 300, "height": 250, "provenance": "official", "source_id": "google_uploaded_display_specs" },
+      "dimensions": {
+        "recommended": { "width": 300, "height": 250 },
+        "minByMedia": { "image": { "width": 300, "height": 250 } },
+        "tolerancePct": 0,
+        "toleranceProvenance": "official",
+        "provenance": "official",
+        "source_ids": ["google_uploaded_display_specs"]
+      },
+      "fileSizeByMedia": {
+        "image": { "maxKB": 150, "provenance": "official", "source_id": "google_uploaded_display_specs" }
+      },
+      "mediaRules": {
+        "image": {
+          "maxAnimatedSeconds": 30,
+          "minAnimatedFpsExclusive": 5,
+          "provenance": "official",
+          "source_id": "google_uploaded_display_specs",
+          "note": "Animated GIF ads: animation must stop after 30 seconds and be slower than 5 FPS."
+        }
+      },
+      "textLimits": {
+        "primary": { "max": 90, "provenance": "editorial", "enforcement": "editorial", "note": "Uploaded static display ads bake text into the image and have no platform text-field limit in the cited spec; 90 characters is an editorial guideline." },
+        "headline": { "max": 30, "provenance": "editorial", "enforcement": "editorial", "note": "Editorial banner-headline guideline; not a platform text-field rule in the cited spec." },
+        "description": { "max": 90, "provenance": "editorial", "enforcement": "editorial", "note": "Editorial banner-description guideline; not a platform text-field rule in the cited spec." },
+        "cta": { "max": 20, "provenance": "editorial", "note": "Editorial overlay-button guideline." }
+      },
+      "safeZone": {
+        "top": 0.05,
+        "right": 0.05,
+        "bottom": 0.05,
+        "left": 0.05,
+        "provenance": "editorial",
+        "note": "No percentage safe zone is published in the cited Google uploaded display spec; 5% edges is an editorial readability guide."
+      }
+    }
+  ]
+}

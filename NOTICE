@@ -1,0 +1,30 @@
+AdLint Web Agent
+Copyright (c) 2026 AdLint Web Agent contributors
+
+This project is fresh MIT-licensed work. It includes the following third-party
+component and references the following public sources:
+
+1. Browser agent runtime
+   Files: runtime/ (39 files, copied unchanged)
+   Source: https://github.com/cognizant-ai-labs/agentic-web
+   Pinned commit: be495ff20bb06af2034dd466513d21cba6d7f4e5 (2026-12-14)
+   Path in source: skills/agentify-website/runtime/
+   License: Apache License 2.0 (see runtime/LICENSE.txt and runtime/README.md)
+   Notes: nsdeploy browser runtime (Apache-2.0) with the agentic-web edits
+   described in runtime/README.md. No runtime file was modified.
+
+2. Public advertising specification and policy pages
+   Cited, with retrieval dates and URLs, in data/ad-specs.json and
+   data/policy-snapshot.json. Those pages belong to their publishers; they are
+   referenced as public sources, not bundled. No third-party logos or creative
+   assets are included.
+
+3. Original demo content
+   Sample creative artwork, copy, the fictional Nabta Botanicals brand, the demo
+   storefront, and all page code were created for this project. Names of
+   platforms appear as plain text only for identification; no platform logos or
+   trademarks are used.
+
+The reference runtime is distributed under the Apache License, Version 2.0, a
+copy of which is included at runtime/LICENSE.txt. The rest of this project is
+distributed under the MIT License in LICENSE.

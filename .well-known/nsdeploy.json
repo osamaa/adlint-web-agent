@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "adlint",
+      "front_man": "adlint_front_man",
+      "aliases": [
+        "adlint",
+        "adlint_front_man"
+      ],
+      "url": "adlint"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

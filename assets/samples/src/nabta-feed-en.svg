@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1800" viewBox="0 0 1440 1800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0fbf8"/>
+      <stop offset="0.55" stop-color="#d7f2ea"/>
+      <stop offset="1" stop-color="#b9e4d8"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#134e4a"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4c27a"/>
+      <stop offset="1" stop-color="#dc9b62"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="1800" fill="url(#bg)"/>
+  <circle cx="330" cy="360" r="240" fill="#f4c27a" opacity="0.55"/>
+  <path d="M0 1260 C 300 1140, 600 1180, 860 1290 C 1110 1395, 1290 1330, 1440 1210 L1440 1800 L0 1800 Z" fill="url(#sand)" opacity="0.65"/>
+  <g transform="translate(1020 720) rotate(20)">
+    <ellipse cx="0" cy="0" rx="135" ry="320" fill="url(#leaf)"/>
+    <path d="M0 -295 C -70 -145, -70 145, 0 295" fill="none" stroke="#99f6e4" stroke-width="9" opacity="0.65"/>
+    <path d="M-62 -165 L0 -75 M62 -165 L0 -75 M-80 -10 L0 80 M80 -10 L0 80 M-62 135 L0 225 M62 135 L0 225" stroke="#99f6e4" stroke-width="7" opacity="0.5"/>
+  </g>
+  <g transform="translate(430 820) rotate(-24)">
+    <ellipse cx="0" cy="0" rx="105" ry="255" fill="#14b8a6" opacity="0.8"/>
+    <path d="M0 -235 C -52 -115, -52 115, 0 235" fill="none" stroke="#ccfbf1" stroke-width="7" opacity="0.65"/>
+  </g>
+  <g fill="#ffffff" opacity="0.8">
+    <circle cx="260" cy="300" r="12"/><circle cx="530" cy="210" r="8"/><circle cx="790" cy="410" r="9"/><circle cx="1240" cy="260" r="7"/>
+  </g>
+</svg>

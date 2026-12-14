@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "adlint-policy-snapshot",
+  "snapshot_date": "2026-12-14",
+  "retrieved_at": "2026-12-14T17:40:00Z",
+  "disclaimer": "Informational policy snapshot only. This is not legal advice and does not assure approval, compliance, or legality. Policies change and vary by market, account and ad format. Verify the official source before launching. Optional LLM flags are advisory and must cite a source URL from this snapshot; ungrounded flags are rejected.",
+  "sources": [
+    {
+      "id": "google_misrepresentation",
+      "publisher": "Google",
+      "title": "Misrepresentation - Advertising Policies Help",
+      "url": "https://support.google.com/adspolicy/answer/6020955?hl=en",
+      "http_status": 200,
+      "retrieved_at": "2026-12-14",
+      "verified": true,
+      "verification_note": "HTTP 200; official English policy page content retrieved and summarized.",
+      "topics": [
+        "Unacceptable business practices",
+        "Coordinated deceptive practices",
+        "Misleading representation",
+        "Dishonest pricing practices",
+        "Clickbait ads",
+        "Misleading ad design",
+        "Manipulated media",
+        "Unreliable claims",
+        "Unclear relevance",
+        "Unavailable offers"
+      ]
+    },
+    {
+      "id": "google_healthcare_medicines",
+      "publisher": "Google",
+      "title": "Healthcare and medicines - Advertising Policies Help",
+      "url": "https://support.google.com/adspolicy/answer/176031?hl=en",
+      "http_status": 200,
+      "retrieved_at": "2026-12-14",
+      "verified": true,
+      "verification_note": "HTTP 200; official English policy page content retrieved and summarized.",
+      "topics": [
+        "Prescription drug services",
+        "Restricted drug terms",
+        "Unauthorized pharmacies",
+        "Unapproved substances",
+        "Speculative and experimental medical treatment",
+        "Clinical trial recruitment",
+        "Addiction services",
+        "Health insurance"
+      ]
+    },
+    {
+      "id": "google_legal_requirements",
+      "publisher": "Google",
+      "title": "Legal requirements - Advertising Policies Help",
+      "url": "https://support.google.com/adspolicy/answer/6023676?hl=en",
+      "http_status": 200,
+      "retrieved_at": "2026-12-14",
+      "verified": true,
+      "verification_note": "HTTP 200; official English policy page content retrieved and summarized.",
+      "topics": [
+        "Local laws and regulations",
+        "Trade sanctions and export regulations",
+        "Audiovisual Media Services Directive",
+        "Reports of illegal content"
+      ]
+    },
+    {
+      "id": "linkedin_advertising_policies",
+      "publisher": "LinkedIn",
+      "title": "LinkedIn Advertising Policies",
+      "url": "https://www.linkedin.com/legal/ads-policy",
+      "last_revised": "2025-11-18",
+      "http_status": 200,
+      "retrieved_at": "2026-12-14",
+      "verified": true,
+      "verification_note": "HTTP 200; page states 'Last revised on November 18, 2025' and policy text retrieved.",
+      "topics": [
+        "Fraud and deception",
+        "Health matters",
+        "Prohibited content",
+        "Restricted content",
+        "Editorial"
+      ]
+    },
+    {
+      "id": "meta_advertising_standards",
+      "publisher": "Meta",
+      "title": "Introduction to the Advertising Standards | Transparency Center",
+      "url": "https://transparency.meta.com/policies/ad-standards/",
+      "http_status": 200,
+      "retrieved_at": "2026-12-14",
+      "verified": true,
+      "verification_note": "HTTP 200; official Advertising Standards index page. Detailed standards are rendered by the Transparency Center and should be read at the official URL.",
+      "topics": [
+        "Advertising Standards index"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "g_misrep_unacceptable_business",
+      "source_id": "google_misrepresentation",
+      "risk": "high",
+      "title": "Unacceptable business practices",
+      "summary": "Do not hide or misrepresent information about a business, product or service; do not imply false support, affiliation or qualifications; do not offer what you cannot deliver; do not impersonate another brand or business.",
+      "review_prompt": "Does the copy or claim hide material business/product info, imply an unsupported endorsement/qualification, or promise something the advertiser cannot deliver?"
+    },
+    {
+      "id": "g_misrep_unreliable_claims",
+      "source_id": "google_misrepresentation",
+      "risk": "high",
+      "title": "Unreliable claims",
+      "summary": "Google's Misrepresentation policy page covers unreliable claims among its prohibited misleading practices. Review whether factual or performance claims are supportable.",
+      "review_prompt": "Does the copy make an absolute, medical, financial or performance claim that is not supported by reliable evidence? (Flag for review; do not decide legality.)"
+    },
+    {
+      "id": "g_misrep_dishonest_pricing",
+      "source_id": "google_misrepresentation",
+      "risk": "high",
+      "title": "Dishonest pricing practices",
+      "summary": "Google's Misrepresentation policy page lists dishonest pricing practices among misleading practices to avoid.",
+      "review_prompt": "Does the copy show a price, discount, free offer or comparison that could be misleading or unavailable?"
+    },
+    {
+      "id": "g_misrep_clickbait_design",
+      "source_id": "google_misrepresentation",
+      "risk": "medium",
+      "title": "Clickbait, misleading ad design, manipulated media",
+      "summary": "The Misrepresentation policy page lists clickbait ads, misleading ad design and manipulated media as practices to avoid.",
+      "review_prompt": "Does the copy use sensational clickbait, deceptive formatting, fake controls or manipulated before/after imagery implications?"
+    },
+    {
+      "id": "g_health_prescription_services",
+      "source_id": "google_healthcare_medicines",
+      "risk": "high",
+      "title": "Prescription drug services and restricted drug terms",
+      "summary": "Google restricts promotion of online prescribing, dispensing and sale of prescription drugs; advertisers may need to apply and comply with location rules. Prescription drug terms are restricted in ads, landing pages and keywords.",
+      "review_prompt": "Does the copy promote prescription drugs, online prescribing, pharmacies or restricted drug terms?"
+    },
+    {
+      "id": "g_health_unapproved_treatments",
+      "source_id": "google_healthcare_medicines",
+      "risk": "high",
+      "title": "Unauthorized pharmacies, unapproved substances, speculative treatments",
+      "summary": "The Healthcare and medicines policy covers unauthorized pharmacies, unapproved substances, speculative and experimental medical treatment, cell/gene therapies, clinical trial recruitment and addiction services as restricted or prohibited areas.",
+      "review_prompt": "Does the copy promise a cure, experimental treatment, weight-loss miracle, unapproved supplement or clinical service without clear context?"
+    },
+    {
+      "id": "g_legal_local_laws",
+      "source_id": "google_legal_requirements",
+      "risk": "medium",
+      "title": "Local laws and advertising codes",
+      "summary": "Advertisers must comply with local laws and regulations of every targeted location, in addition to platform policies; the policy page says its list is not exhaustive.",
+      "review_prompt": "Does the copy or offer trigger an obvious local-law review point for the targeted market (for example health, finance, pricing or permissions)? Flag for legal review only; do not give legal advice."
+    },
+    {
+      "id": "g_legal_sanctions",
+      "source_id": "google_legal_requirements",
+      "risk": "high",
+      "title": "Trade sanctions and restricted entities",
+      "summary": "Ads and destinations must comply with applicable sanctions and export regulations; use for restricted entities or sanctioned countries/regions is not allowed.",
+      "review_prompt": "Does the ad target or promote restricted entities, sanctioned regions or prohibited exports?"
+    },
+    {
+      "id": "li_fraud_deception",
+      "source_id": "linkedin_advertising_policies",
+      "risk": "high",
+      "title": "LinkedIn: Fraud and deception",
+      "summary": "Ads must not be fraudulent or deceptive. Products/services must match the ad; claims must have factual support; do not make deceptive comparisons; do not imply unpermitted affiliation or endorsement; advertised prices, discounts and offers must be accurate and discoverable.",
+      "review_prompt": "Does the copy make a claim without factual support, imply an unpermitted endorsement, or show a price/offer that is not clearly discoverable?"
+    },
+    {
+      "id": "li_health_matters",
+      "source_id": "linkedin_advertising_policies",
+      "risk": "high",
+      "title": "LinkedIn: Health matters",
+      "summary": "Ads promoting unrealistic or misleading claims about health improvements, including diet and weight loss, are prohibited, as are ads promoting unhealthy or unsafe behaviors.",
+      "review_prompt": "Does the copy promise rapid, guaranteed or unrealistic health, diet or weight-loss results?"
+    },
+    {
+      "id": "li_prohibited_restricted",
+      "source_id": "linkedin_advertising_policies",
+      "risk": "medium",
+      "title": "LinkedIn: Prohibited and restricted content",
+      "summary": "LinkedIn Advertising Policies include prohibited content, restricted content, safety and privacy, and editorial sections. Review the official policy for the full category list.",
+      "review_prompt": "Does the copy fall into an obviously prohibited or restricted category that needs policy review?"
+    },
+    {
+      "id": "meta_standards_index",
+      "source_id": "meta_advertising_standards",
+      "risk": "medium",
+      "title": "Meta Advertising Standards",
+      "summary": "Meta publishes its Advertising Standards in the Transparency Center; this snapshot verifies the index URL but does not copy all detailed standards. Review the official page for the exact rule.",
+      "review_prompt": "If the copy raises a Meta-specific concern (deceptive claims, restricted products or health claims), point to the official Meta Advertising Standards index and say the exact standard needs checking."
+    }
+  ]
+}
